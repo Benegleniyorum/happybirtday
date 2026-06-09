@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hatun Level Up! 🎮🐱</title>
+
+<style>
+/* --- Genel Ayarlar --- */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+background: linear-gradient(135deg, #2a1b3d, #44318d); /* Modern Gamer Mor Tonları */
+min-height:100vh;
+overflow-x:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+color: #fff;
+}
+
+/* --- Arka Plan Animasyonu (Kedi Patisi ve Konsollar) --- */
+.game-elements{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+z-index: 1;
+}
+
+.element{
+position:absolute;
+font-size:24px;
+animation:float_elements 7s linear infinite;
+opacity:0;
+}
+
+@keyframes float_elements{
+0%{ transform:translateY(110vh) rotate(0deg); opacity:0; }
+10%{ opacity:0.6; }
+90%{ opacity:0.6; }
+100%{ transform:translateY(-10vh) rotate(360deg); opacity:0; }
+}
+
+/* --- Ana Kart Tasarımı --- */
+.card{
+background: rgba(255, 255, 255, 0.1);
+backdrop-filter: blur(12px);
+border: 2px solid rgba(255, 255, 255, 0.1);
+border-radius: 30px;
+padding: 40px;
+max-width: 700px;
+width: 100%;
+text-align:center;
+box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+z-index:10;
+}
+
+h1{
+font-size:2.8rem;
+color:#ff65a3; /* Neon Pembe */
+margin-bottom:5px;
+text-shadow: 0 0 10px rgba(255, 101, 163, 0.5);
+}
+
+.level-text {
+font-size: 1.5rem;
+color: #00f3ff; /* Neon Mavi */
+font-weight: bold;
+margin-bottom: 25px;
+text-transform: uppercase;
+letter-spacing: 2px;
+}
+
+/* --- Geri Sayım Sayacı --- */
+#countdown-container {
+background: rgba(0, 0, 0, 0.4);
+border-radius: 20px;
+padding: 20px;
+margin-bottom: 30px;
+border: 1px solid #00f3ff;
+box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+}
+
+.countdown-title {
+font-size: 0.9rem;
+color: #fff;
+text-transform: uppercase;
+letter-spacing: 2px;
+margin-bottom: 15px;
+}
+
+.countdown-display {
+display: flex;
+justify-content: center;
+gap: 15px;
+flex-wrap: wrap;
+}
+
+.countdown-box {
+background: rgba(255, 255, 255, 0.05);
+padding: 12px 18px;
+border-radius: 12px;
+min-width: 75px;
+border: 1px solid rgba(255,255,255,0.1);
+}
+
+.countdown-number {
+font-size: 2rem;
+font-weight: 800;
+color: #00f3ff;
+}
+
+.countdown-label {
+font-size: 0.75rem;
+color: #bbb;
+margin-top: 5px;
+}
+
+/* --- Fotoğraf ve Komik Kediler Alanı --- */
+.media-section {
+display: flex;
+flex-direction: column;
+gap: 20px;
+margin-bottom: 30px;
+align-items: center;
+}
+
+.profile-img-container {
+width: 130px;
+height: 130px;
+border-radius: 50%;
+overflow: hidden;
+border: 4px solid #ff65a3;
+box-shadow: 0 0 15px rgba(255, 101, 163, 0.3);
+}
+
+.profile-img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+/* Komik Kedi Alanı */
+.funny-cat-container {
+background: rgba(0, 0, 0, 0.2);
+padding: 15px;
+border-radius: 15px;
+max-width: 320px;
+width: 100%;
+}
+
+.funny-cat-title {
+font-size: 0.85rem;
+color: #ff65a3;
+margin-bottom: 10px;
+font-weight: bold;
+}
+
+.funny-cat-gif {
+width: 100%;
+border-radius: 10px;
+height: 180px;
+object-fit: cover;
+}
+
+/* --- Duygusal Mesaj Kutusu --- */
+.message-box {
+background: rgba(255, 255, 255, 0.05);
+border-radius: 20px;
+padding: 25px;
+line-height: 1.8;
+color: #e0e0e0;
+font-size: 1.05rem;
+margin-bottom: 30px;
+text-align: left;
+border-left: 5px solid #ff65a3;
+}
+
+/* --- Buton --- */
+button{
+background: linear-gradient(135deg, #ff65a3, #a83279);
+border:none;
+padding: 16px 35px;
+border-radius: 50px;
+color: white;
+font-size: 1.1rem;
+font-weight: bold;
+cursor: pointer;
+transition: 0.3s;
+box-shadow: 0 5px 15px rgba(255, 101, 163, 0.4);
+}
+
+button:hover{
+transform: scale(1.05);
+box-shadow: 0 8px 25px rgba(255, 101, 163, 0.6);
+}
+
+/* --- Sürpriz Bölüm --- */
+.hidden{
+display:none;
+margin-top:30px;
+padding: 25px;
+background: rgba(0, 0, 0, 0.4);
+border-radius: 20px;
+border: 1px solid #ff65a3;
+animation: fade_in 0.8s ease forwards;
+text-align: left;
+}
+
+@keyframes fade_in{
+from{ opacity: 0; transform: translateY(10px); }
+to{ opacity: 1; transform: translateY(0); }
+}
+
+/* --- Alt Bilgi --- */
+.footer{
+margin-top: 35px;
+color: #888;
+font-size: 0.85rem;
+border-top: 1px solid rgba(255,255,255,0.1);
+padding-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game-elements" id="elements"></div>
+
+<div class="card">
+
+ <h1>🎮 HATUN 🎮</h1>
+ <div class="level-text">Yeni Level'a Hazır Mısın?</div>
+
+ <div class="media-section">
+ <div class="profile-img-container">
+ <img src="https://via.placeholder.com/150" alt="Hatun" class="profile-img" id="hatunPic">
+ </div>
+
+ <div class="funny-cat-container">
+ <div class="funny-cat-title">🐱 Günün Moral Kedisi 🐱</div>
+ <img src="" id="randomCat" class="funny-cat-gif" alt="Komik Kedi">
+ </div>
+ </div>
+
+ <div id="countdown-container">
+ <div class="countdown-title">⏳ Yeni Level'a Kalan Zaman</div>
+ <div class="countdown-display" id="levelTimer">
+ </div>
+ </div>
+
+ <div class="message-box">
+ Belki etrafta çok insan yok, belki kalabalıkları pek sevmiyoruz... Ama senin gibi sıcakkanlı, samimi ve harika bir insanın varlığı dünyayı kesinlikle çok daha güzel bir yer yapıyor. 🎉 <br><br>
+ 
+ Kedileri ne kadar çok sevdiğini, onlarla mutlu olduğunu biliyorum. Tıpkı o sevimli dostlarımız gibi sen de nevi şahsına münhasır ve çok değerlisin. <br><br>
+ 
+ Oynadığımız oyunlar, ettiğimiz sohbetler iyi ki var. Bu hayatta yalnız hissettiğin anlarda arkana dönüp bakman yeterli; burada her zaman seninle oyun oynamaya hazır bir dostun var! 👾
+ </div>
+
+ <button onclick="showSurprise()" id="actionBtn">🎁 Gizli Görevi Aç</button>
+
+ <div id="surprise" class="hidden">
+ <h3 style="color:#00f3ff; margin-bottom:15px;">🏆 Başarım Açıldı: En İyi Dost!</h3>
+ <p style="line-height:1.8; color:#e0e0e0;">
+ 15 Kasım'da sadece takvimde bir yaprak değişmeyecek, sen hayatında yepyeni, çok daha güzel bir sayfaya, yeni bir "Level"a adım atacaksın. <br><br>
+ 
+ Umarım yeni yaşında keşfettiğin tüm oyunlar keyifli, sevdiğin tüm kediler uysal ve karşına çıkan tüm insanlar senin kadar cana yakın olur. <br><br>
+ 
+ <b>İyi ki doğdun, iyi ki benim arkadaşımsın Hatun! 🤍🎂</b>
+ </p>
+ </div>
+
+ <div class="footer">
+ 🎮 Player 2 klanımıza katıldığın için mutlu! | 15 Kasım Sürprizi
+ </div>
+
+</div>
+
+<script>
+/* --- AYARLAR --- */
+
+// Doğum günü tarihi (15 Kasım 2026 olarak kuruldu - Yıl, Ay-1, Gün)
+// JavaScript'te Kasım ayı 10'dur (Ocak=0, Kasım=10)
+const birthdayDate = new Date(2026, 10, 15, 0, 0, 0);
+
+// Komik Kedi GIF Listesi (İnternetten derlenen popüler kedi GIF'leri)
+const catGifs = [
+ "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM20xbXN6bXN4N3RqdWV5bXF6bXN4N3RqdWV5bXF6bXN4N3RqdWV5bSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3oriO0OEd9hmUE0ZHy/giphy.gif", // Klavyede uyuyan kedi
+ "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbms1amZ5Ym96Y2R6N3hqbXptNXA3amZ5Ym96Y2R6N3hqbXptNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/CncXFvAn8KAnm/giphy.gif", // Şaşıran kedi
+ "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXN6bXN4N3RqdWV5bXF6bXN4N3RqdWV5bXF6bXN4N3RqdWV5bSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/GeimqsH0TLDt4tScGw/giphy.gif", // Kafa sallayan kedi
+ "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM20xbXN6bXN4N3RqdWV5bXF6bXN4N3RqdWV5bXF6bXN4N3RqdWV5bSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ny7UCd6JEH3qw/giphy.gif"  // Gamer kulaklığı takan kedi
+];
+
+// Sayfa her açıldığında rastgele bir kedi GIF'i seçer
+document.getElementById('randomCat').src = catGifs[Math.floor(Math.random() * catGifs.length)];
+
+
+/* --- GERI SAYIM MANTIĞI --- */
+function updateTimer() {
+ const now = new Date();
+ const diff = birthdayDate - now;
+
+ if (diff <= 0) {
+ document.getElementById("levelTimer").innerHTML = "<div class='countdown-number' style='font-size:1.5rem; color:#ff65a3;'>🎉 BUGÜN BÜYÜK GÜN! İYİ Kİ DOĞDUN HATUN! 🎉</div>";
+ return;
+ }
+
+ const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+ const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+ const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+ const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+ const timerHTML = `
+ <div class="countdown-box"><div class="countdown-number">${days}</div><div class="countdown-label">Gün</div></div>
+ <div class="countdown-box"><div class="countdown-number">${hours}</div><div class="countdown-label">Saat</div></div>
+ <div class="countdown-box"><div class="countdown-number">${minutes}</div><div class="countdown-label">Dakika</div></div>
+ <div class="countdown-box"><div class="countdown-number">${seconds}</div><div class="countdown-label">Saniye</div></div>
+ `;
+
+ document.getElementById("levelTimer").innerHTML = timerHTML;
+}
+
+updateTimer();
+setInterval(updateTimer, 1000);
+
+
+/* --- GİZLİ GÖREV BUTONU --- */
+function showSurprise() {
+ const surpriseDiv = document.getElementById("surprise");
+ const btn = document.getElementById("actionBtn");
+
+ if (surpriseDiv.style.display === "block") {
+ surpriseDiv.style.display = "none";
+ btn.innerHTML = "🎁 Gizli Görevi Aç";
+ } else {
+ surpriseDiv.style.display = "block";
+ btn.innerHTML = "🔒 Görevi Kapat";
+ setTimeout(() => {
+ surpriseDiv.scrollIntoView({ behavior: 'smooth' });
+ }, 100);
+ }
+}
+
+
+/* --- ARKA PLAN ANIMASYONU --- */
+function createElements(){
+ const container = document.getElementById("elements");
+ const items = ["🎮", "🐱", "🐾", "👾", "💖", "⭐"];
+
+ setInterval(() => {
+ const el = document.createElement("div");
+ el.className = "element";
+ el.innerHTML = items[Math.floor(Math.random() * items.length)];
+ el.style.left = Math.random() * 100 + "vw";
+ el.style.fontSize = (14 + Math.random() * 20) + "px";
+ el.style.animationDuration = (5 + Math.random() * 5) + "s";
+ container.appendChild(el);
+
+ setTimeout(() => { el.remove(); }, 8000);
+ }, 450);
+}
+
+createElements();
+</script>
+
+</body>
+</html>
+<!-- Buton -->
+<button onclick="showSurprise()" id="actionBtn" style="background: linear-gradient(135deg, #f39c12, #e67e22);">
+  🔓 Yeni kilit açıldı, görmek için tıklayın!
+</button>
+
+<!-- SÜRPRİZ NOT -->
+<div id="surprise" class="hidden" style="border: 1px solid #f39c12;">
+  <h3 style="color:#f39c12; margin-bottom:15px;">📜 Gizli Not</h3>
+  <p style="line-height:1.8; color:#e0e0e0; font-style: italic;">
+    Kimi insanlar kaderin bir oyunudur, kimi insanlar yalnızca bir tesadüften ibaret; yeni tanısan bile birini sanki hissettirir senelerdir yanındaymış gibi... <br><br>
+
+    İleride nice oyunlar oynayıp, nice biralar içip, nice anılar biriktirmek dileğiyle. <br><br>
+
+    En sevdiğim Rus klasiği okuyucusuna 🤍
+  </p>
+</div>
